@@ -1,5 +1,7 @@
 # 📊 Đánh Giá Package leaf-seo
 
+> **Lưu ý:** Đây là bản đánh giá lịch sử trước đợt hardening hiện tại. Xem `README.md`, `README.vi.md` và test suite để biết hành vi API mới nhất.
+
 ## ✅ ƯU ĐIỂM
 
 ### 1. **Type Safety & TypeScript Support**
@@ -348,4 +350,3 @@ function escapeHtml(text: string): string {
 - ❌ Projects cần extensive i18n support
 
 **Overall**: Package có foundation tốt, nhưng cần cải thiện validation, error handling, và thêm more schema types để compete với các packages lớn hơn.
-

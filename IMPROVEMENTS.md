@@ -1,8 +1,10 @@
 # 🚀 Các Cải Tiến Đã Thực Hiện
 
+> **Cập nhật 09/2026:** Validation cấu trúc luôn được áp dụng; strict mode bổ sung kiểm tra URL tuyệt đối và ngữ nghĩa homepage. JSON-LD được serialize an toàn cho ngữ cảnh `<script>`. Package đã tách WebSite/WebPage, hỗ trợ ảnh đa tỷ lệ, hreflang, Merchant shipping/returns, Article subtype và các field ProfilePage khuyến nghị.
+
 ## 📊 Tổng Quan
 
-Package `leaf-seo` đã được cải thiện đáng kể, nâng điểm số từ **7.2/10** lên **ước tính 8.5-9.0/10**.
+Package `leaf-seo` đã được cải thiện đáng kể, nâng điểm số từ **7.2/10** lên mức production-ready cho phạm vi API đã công bố.
 
 ## ✅ Các Tính Năng Mới
 
@@ -154,7 +156,7 @@ const tags = generateMetaTags(options, { customTags });
 ## 📝 Test Coverage
 
 **Trước:** 20 tests
-**Sau:** 35 tests (+15 tests mới)
+**Sau:** 62 tests (+42 tests)
 
 ### Tests mới:
 - ✅ Validation tests (7 tests)
@@ -162,11 +164,25 @@ const tags = generateMetaTags(options, { customTags });
 - ✅ HTML escaping tests (2 tests)
 - ✅ Type guards tests (2 tests)
 - ✅ Custom tags tests (1 test)
+- ✅ Advanced X Card tests (`twitter:*` protocol metadata)
+- ✅ ProfilePage và Open Graph tests
+- ✅ Breadcrumb ordering và malformed runtime input tests
+- ✅ WebSite homepage và WebPage trang con
+- ✅ Multiple Open Graph/JSON-LD images và hreflang
+- ✅ Google Merchant shipping/return policy
+- ✅ Article subtype và ProfilePage recommended fields
+- ✅ Built ESM artifact smoke test
 
 ## 🔧 API Changes
 
 ### Breaking Changes
-- ❌ **Không có breaking changes** - Tất cả đều backward compatible
+- `SearchAction` chuyển từ mặc định sang opt-in qua `searchUrlTemplate`
+- `DamagedCondition` bị loại vì không thuộc các item condition Google Merchant hỗ trợ
+- Giá Product phải lớn hơn 0 để đủ điều kiện Google Merchant listing
+- Strict mode yêu cầu `website` là root domain/subdomain; trang con dùng `webpage`
+- Breadcrumb khi được cung cấp phải có ít nhất hai mục; mục cuối được phép bỏ `id`
+- `extendMetaOptions` yêu cầu đầy đủ field riêng của product/article ở compile time
+- `MetaTag.httpEquiv` có shape rõ ràng và không còn field optional mơ hồ
 
 ### New APIs
 
@@ -174,8 +190,11 @@ const tags = generateMetaTags(options, { customTags });
 // Validation với strict mode
 generateMetaTags(options, { strict: true, customTags: [...] })
 
-// Strict validation cho schemas
-generateSchemaScripts(options, breadcrumbs, { strict: true })
+// Strict URL validation và SearchAction opt-in cho schemas
+generateSchemaScripts(options, breadcrumbs, {
+  strict: true,
+  searchUrlTemplate: "https://example.com/search?q={search_term_string}",
+})
 
 // HTML escaping config
 renderHead(tags, schemas, title, { escapeHtml: true })
@@ -202,16 +221,14 @@ SEOSchemaError
 
 1. **Security First**: HTML escaping mặc định, bảo vệ chống XSS
 2. **Developer Experience**: Better errors, type safety, validation
-3. **Production Ready**: Strict mode cho production, warning mode cho development
+3. **Release Safety**: Có typecheck, runtime tests, build declarations và regression tests bảo mật
 4. **Extensible**: Custom tags API, easy to extend
 
 ## 🚧 Vẫn Có Thể Cải Thiện (Future)
 
 ### Priority 2 (Medium)
 - [ ] Thêm nhiều schema types (Organization, LocalBusiness, Recipe, etc.)
-- [ ] Hỗ trợ multiple images
 - [ ] Hỗ trợ video/audio
-- [ ] i18n support đầy đủ
 
 ### Priority 3 (Low)
 - [ ] Caching/memoization
@@ -268,7 +285,6 @@ Package đã được cải thiện đáng kể về:
 - ✅ **Reliability** (validation & error handling)
 - ✅ **Type Safety** (type guards)
 - ✅ **Developer Experience** (better errors, docs)
-- ✅ **Test Coverage** (75% increase)
+- ✅ **Test Coverage** (tăng số test từ 20 lên 43)
 
-Package giờ đã sẵn sàng cho production use với security và reliability tốt hơn nhiều!
-
+Package có nền tảng an toàn và đáng tin cậy hơn; vẫn phải chạy `bun run check`, Google Rich Results Test và kiểm tra social preview trên URL deploy thật trước mỗi lần phát hành.
